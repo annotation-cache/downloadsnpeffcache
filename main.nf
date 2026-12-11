@@ -21,17 +21,6 @@ include { softwareVersionsToYAML  } from 'plugin/nf-core-utils'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    GENOME PARAMETER VALUES
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-*/
-
-// A genome param given on the command line or in a config wins over the --genome entry
-def genomeParam(String name, String attribute = name) {
-    return params[name] ?: getGenomeAttribute(attribute)
-}
-
-/*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     RUN MAIN WORKFLOW
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
@@ -126,8 +115,8 @@ workflow {
     SNPEFF_DOWNLOAD(
         channel.of(
             [
-                [id: "${genomeParam('snpeff_db')}"],
-                genomeParam('snpeff_db'),
+                [id: "${params.snpeff_db}"],
+                params.snpeff_db,
             ]
         )
     )
