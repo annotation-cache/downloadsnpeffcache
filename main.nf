@@ -100,6 +100,7 @@ params {
 workflow {
 
     main:
+    def snpeff_db = params.snpeff_db ?: getGenomeAttribute('snpeff_db')
     // SUBWORKFLOW: Run initialisation tasks
     PIPELINE_INITIALISATION(
         params.version,
@@ -115,8 +116,8 @@ workflow {
     SNPEFF_DOWNLOAD(
         channel.of(
             [
-                [id: "${params.snpeff_db}"],
-                params.snpeff_db,
+                [id: "${snpeff_db}"],
+                snpeff_db,
             ]
         )
     )
