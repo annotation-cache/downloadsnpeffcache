@@ -21,21 +21,96 @@ include { softwareVersionsToYAML  } from 'plugin/nf-core-utils'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    GENOME PARAMETER VALUES
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-*/
-
-params.snpeff_db = getGenomeAttribute('snpeff_db')
-
-/*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     RUN MAIN WORKFLOW
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
+params {
+
+    // No default here: set in nextflow.config, which reads it first
+
+    // ---- Input/output options ----
+
+    // The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure.
+    outdir: String?
+
+    // ---- Reference genome options ----
+
+    // Name of genomes reference.
+    genome: String?
+
+    // snpEff DB version.
+    snpeff_db: String?
+
+    // ---- Annotation Cache config genome option ----
+
+    // Git commit id for Annotation Cache config.
+    custom_ac_config_version: String
+
+    // Base directory for Annotation Cache config.
+    custom_ac_config_base: String
+
+    // ---- Institutional config options ----
+
+    // Git commit id for Institutional configs.
+    custom_config_version: String
+
+    // Base directory for Institutional configs.
+    custom_config_base: String
+
+    // Institutional config name.
+    config_profile_name: String?
+
+    // Institutional config description.
+    config_profile_description: String?
+
+    // Institutional config contact information.
+    config_profile_contact: String?
+
+    // Institutional config URL link.
+    config_profile_url: String?
+
+    // ---- Generic options ----
+
+    // Display version and exit.
+    version: Boolean = false
+
+    // Method used to save pipeline results to output directory.
+    publish_dir_mode: String
+
+    // Email address for completion summary.
+    email: String?
+
+    // Email address for completion summary, only when pipeline fails.
+    email_on_fail: String?
+
+    // Send plain-text email instead of HTML.
+    plaintext_email: Boolean = false
+
+    // Do not use coloured log outputs.
+    monochrome_logs: Boolean
+
+    // Boolean whether to validate parameters against the schema at runtime
+    validate_params: Boolean = true
+
+    // Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.
+    trace_report_suffix: String
+
+    // Display the help message.
+    // Untyped: --help also takes a param name
+    help = false
+
+    // Display the full detailed help message.
+    help_full: Boolean = false
+
+    // Display hidden parameters in the help message (only works when --help or --help_full are provided).
+    show_hidden: Boolean = false
+}
+
 workflow {
 
     main:
+    def snpeff_db = params.snpeff_db ?: getGenomeAttribute('snpeff_db')
     // SUBWORKFLOW: Run initialisation tasks
     PIPELINE_INITIALISATION(
         params.version,
@@ -45,7 +120,6 @@ workflow {
         params,
         params.outdir,
         params.genome,
-        params.genomes,
         params.help,
         params.help_full,
         params.show_hidden,
@@ -54,8 +128,8 @@ workflow {
     SNPEFF_DOWNLOAD(
         channel.of(
             [
-                [id: "${params.snpeff_db}"],
-                params.snpeff_db,
+                [id: "${snpeff_db}"],
+                snpeff_db,
             ]
         )
     )
