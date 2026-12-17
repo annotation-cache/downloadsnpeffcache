@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#15](https://github.com/annotation-cache/downloadsnpeffcache/pull/15) - Declare pipeline params in a typed params block
 - [#16](https://github.com/annotation-cache/downloadsnpeffcache/pull/16) - Update `nf-core-utils` to 0.8.0
 - [#16](https://github.com/annotation-cache/downloadsnpeffcache/pull/16) - Read `params` only in `main.nf`
+- [#17](https://github.com/annotation-cache/downloadsnpeffcache/pull/17) - Template update for nf-core/tools version 4.2.2
 
 ### Fixed
 
