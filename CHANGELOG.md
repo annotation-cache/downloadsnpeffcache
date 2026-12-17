@@ -11,14 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#12](https://github.com/annotation-cache/downloadsnpeffcache/pull/12) - Switched to PRs directly to `main` (no `dev` branch)
 - [#13](https://github.com/annotation-cache/downloadsnpeffcache/pull/13) - Template update for nf-core/tools version 4.2.1
 - [#15](https://github.com/annotation-cache/downloadsnpeffcache/pull/15) - Declare pipeline params in a typed params block
+- [#16](https://github.com/annotation-cache/downloadsnpeffcache/pull/16) - Update `nf-core-utils` to 0.8.0
+- [#16](https://github.com/annotation-cache/downloadsnpeffcache/pull/16) - Read `params` only in `main.nf`
 
 ### Fixed
 
 - [#12](https://github.com/annotation-cache/downloadsnpeffcache/pull/12) - Restored pipeline version `99`, reverted to `105` by the template update
+- [#16](https://github.com/annotation-cache/downloadsnpeffcache/pull/16) - Fix `--help` crash
+- [#16](https://github.com/annotation-cache/downloadsnpeffcache/pull/16) - Fix `--email` and `--email_on_fail` never sending
+- [#16](https://github.com/annotation-cache/downloadsnpeffcache/pull/16) - Fix citations link in the startup message
 
 ### Removed
 
 - [#13](https://github.com/annotation-cache/downloadsnpeffcache/pull/13) - Removed orphan `utils_nfcore_pipeline` tests (subworkflow not used)
+- [#16](https://github.com/annotation-cache/downloadsnpeffcache/pull/16) - Remove unused MultiQC citation functions
 
 ## [99](https://github.com/annotation-cache/downloadsnpeffcache/releases/tag/99) - Cerulean Caleçon
 
